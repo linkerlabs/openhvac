@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenHVAC compatibility</title>
+<meta name="description" content="Check whether your air conditioner works with OpenHVAC, and how to wire it.">
+<link rel="icon" type="image/svg+xml" href="small_logo.svg">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfbf9; --ink: #16181b; --muted: #64696f; --line: #e3e3de; --soft: #f2f2ee;
+    --accent: #0369a1; --ok: #15803d; --maybe: #a16207; --tile: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111315; --ink: #e9eaeb; --muted: #969ca3; --line: #282c30; --soft: #191c1f;
+            --accent: #38bdf8; --ok: #4ade80; --maybe: #eab308; --tile: #c4c7c9; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+  .brand svg { width: 28px; }
+  nav { display: flex; gap: 18px; font-size: 14px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  .intro { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 20px 32px; margin-top: 36px; }
+  .intro p { flex: 1 1 300px; margin: 0; font-size: 17px; }
+  .intro img { flex: 0 1 280px; width: 280px; max-width: 100%; height: auto; border-radius: 10px; }
+  h1 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: 40px 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  input { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; color: var(--ink); background: transparent;
+          border: 1px solid var(--line); border-radius: 8px; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+  .filters button { font: inherit; font-size: 13px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 99px;
+                    background: none; color: var(--muted); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .where { font-size: 14px; background: var(--soft); border-radius: 8px; padding: 12px 16px; margin: 0 0 16px; }
+  .where p { margin: 0; }
+  .where ul { margin: 6px 0 8px; padding-left: 18px; }
+  .where li { margin-bottom: 3px; }
+  .cols { display: flex; flex: none; gap: 12px; }
+  .cols > span { width: 72px; }
+  .head { display: flex; justify-content: flex-end; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+          color: var(--muted); padding-bottom: 6px; }
+  .board { font: 12px ui-monospace, Consolas, monospace; }
+  .legend { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: 17px; margin: 40px 0 4px; }
+  h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  h2 { align-items: center; }
+  .logo { display: flex; align-items: center; justify-content: center; width: 112px; height: 36px; padding: 7px 10px;
+          background: var(--tile); border: 1px solid var(--line); border-radius: 6px; }
+  .logo img { max-width: 100%; max-height: 100%; }
+  @media (prefers-color-scheme: dark) { .logo img { opacity: .9; } }
+  details { border-top: 1px solid var(--line); }
+  summary { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 11px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover .name { color: var(--accent); }
+  .models { display: block; font: 12px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); }
+  mark { background: none; color: var(--accent); font-weight: 700; }
+  .status { font-size: 13px; color: var(--muted); }
+  .status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--maybe); }
+  .status.verified::before { background: var(--ok); }
+  .more { background: var(--soft); border-radius: 8px; padding: 4px 16px 14px; margin-bottom: 12px; font-size: 13px; }
+  .more h3 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
+  .more p { margin: 0 0 8px; }
+  .more .models { color: var(--ink); }
+  .need { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+  .need p { margin: 0; }
+  .button { padding: 7px 14px; border-radius: 6px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .plug { display: flex; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); padding: 12px 4px 10px; margin: 0 0 8px; }
+  .pin { flex: 1; min-width: 0; text-align: center; padding: 0 3px; overflow-wrap: anywhere; }
+  .pin i { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 auto 7px; border-radius: 5px;
+           font-style: normal; font-weight: 700; color: #fff; background: var(--c); }
+  .pin b { display: block; font-size: 12px; line-height: 1.35; }
+  .pin small { display: block; font-size: 11px; color: var(--muted); }
+  .power { --c: #c2413b; } .gnd { --c: #3f444a; } .rx { --c: #0369a1; } .tx { --c: #a16207; } .nc { --c: #8b9096; }
+  .features { columns: 2 220px; margin: 0; padding: 0; list-style: none; }
+  .features li { position: relative; padding-left: 18px; break-inside: avoid; }
+  .features li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 4px; height: 8px;
+                         border: solid var(--ok); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .empty { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 18px 0 40px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 244.311 176.777" aria-hidden="true">
+        <polygon fill="currentColor" points="88.388,176.777 0,88.388 88.388,0 117.913,29.525 100.235,47.202 88.388,35.355 35.355,88.388 88.388,141.421 141.421,88.388 126.398,73.365 144.076,55.688 176.777,88.388"/>
+        <polygon fill="#0ea5e9" points="244.311,88.388 155.923,176.777 126.398,147.252 144.076,129.574 155.923,141.421 208.956,88.388 155.923,35.355 102.89,88.388 117.913,103.411 100.235,121.089 67.535,88.388 155.923,0"/>
+      </svg>
+      OpenHVAC
+    </div>
+    <nav>
+      <a href="https://github.com/linkerlabs/openhvac">Hardware</a>
+      <a href="https://github.com/linkerlabs/ha-linkerlabs">Home Assistant</a>
+      <a href="https://github.com/linkerlabs/openhvac-firmware">Firmware</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p><b>OpenHVAC</b> is a small adapter that plugs into your air conditioner's service port and connects it to
+         Home Assistant. Everything stays on your own network.</p>
+      <img src="images/board.png" alt="OpenHVAC UART board, Rev 1.0" width="920" height="462">
+    </section>
+    <h1>Will it work with my air conditioner?</h1>
+    <p class="lead">Search the model on your indoor unit, or the code on its Wi-Fi dongle.</p>
+    <div class="where">
+      <p><b>Where to look</b></p>
+      <ul>
+        <li><b>Wi-Fi dongle</b> (best clue): if your unit has or came with one, read the code on its sticker, such as
+            <code>AEH-W4E1</code> or <code>SK103</code>. It tells which port you have.</li>
+        <li><b>Indoor unit label</b>: the model number, usually on the side, underneath or behind the front panel.</li>
+        <li><b>Port inside the unit</b>: the name printed next to it, such as <code>CN105</code> or <code>S21</code>.</li>
+      </ul>
+      <p>Note the dongle's and the unit's serial numbers for support, but leave them out of public reports.
+         Switch the power off at the breaker before opening the unit.</p>
+    </div>
+    <input id="q" type="search" placeholder="e.g. MSZ-AP25VGK or SK103" aria-label="Model or dongle code" autocomplete="off">
+    <div id="filters" class="filters"></div>
+    <p class="legend"><b>Verified</b>: tested on a real unit. <b>Expected</b>: should work, not tested yet.</p>
+    <div id="list"><p class="empty">Loading…</p></div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/linkerlabs/openhvac/blob/main/docs/compatibility.md">All brands and protocols</a> ·
+    <a href="https://github.com/linkerlabs/openhvac/issues/new?title=Compatibility+report">Report your unit</a> ·
+    By LinkerLabs. Hardware CERN-OHL-S, software MIT.<br>
+    Brand names and logos are trademarks of their owners. OpenHVAC is not affiliated with or endorsed by them.
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = (name) => name.split(' (')[0];
+let brands = [];
+let picked = '';
+
+function familyRow(brand, family, query) {
+  const hits = query ? family.models.filter((m) => m.toUpperCase().includes(query)) : [];
+  const preview = (hits.length ? hits : family.models).slice(0, 3);
+  const rest = family.models.length - preview.length;
+  const mark = (m) => hits.includes(m) ? `<mark>${esc(m)}</mark>` : esc(m);
+  // Verified only for an exact model somebody tested; a series or dongle match is never enough.
+  const tested = family.tested || [];
+  const verified = query ? tested.some((m) => m.toUpperCase() === query) : tested.length > 0;
+
+  return `<details>
+    <summary>
+      <span><span class="name">${esc(family.series)}</span>
+        <span class="models">${preview.map(mark).join(', ')}${rest > 0 ? ` +${rest}` : ''}</span></span>
+      <span class="cols"><span class="board">${brand.board === 'rs485' ? 'RS485' : 'UART'}</span>
+      <span class="status ${verified ? 'verified' : ''}">${verified ? 'Verified' : 'Expected'}</span></span>
+    </summary>
+    <div class="more">
+      <h3>What you need</h3>
+      ${need(brand)}
+      <h3>Wi-Fi dongle</h3>
+      ${dongles(brand, family)}
+      <h3>Wiring: ${esc(brand.port_name)}</h3>
+      ${plug(brand)}
+      <h3>What you get</h3>
+      <ul class="features">${brand.supported_features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+      <h3>All models</h3>
+      <p class="models">${family.models.map(mark).join(', ')}</p>
+      ${tested.length ? `<p>Tested: ${tested.map(esc).join(', ')}</p>` : ''}
+      <p>Driver: <a href="${esc(brand.driver_upstream)}">${esc(brand.driver_upstream.replace('https://github.com/', ''))}</a></p>
+    </div>
+  </details>`;
+}
+
+const FIRMWARE = 'https://github.com/linkerlabs/openhvac-firmware';
+const REPO = 'https://github.com/linkerlabs/openhvac';
+
+function need(brand) {
+  const rs485 = brand.board === 'rs485';
+  const ready = !rs485 && brand.status === 'supported';
+  const [href, label] = rs485 ? [`${REPO}/tree/main/hardware/rs485`, 'See the board']
+    : ready ? [`${FIRMWARE}/releases`, 'Get the firmware'] : [`${FIRMWARE}#build-flash--test`, 'How to build it'];
+  const firmware = rs485 ? 'Firmware for this board is not available yet.'
+    : ready ? 'Ready-made firmware (pre-release).' : 'Experimental: you build the firmware yourself.';
+  return `<div class="need">
+    <p><a href="${REPO}/tree/main/hardware/${brand.board}">OpenHVAC ${rs485 ? 'RS485 board, Rev 1.1' : 'UART board, Rev 1.0'}</a><br>${firmware}</p>
+    <a class="button" href="${href}">${label}</a>
+  </div>`;
+}
+
+// A series lists its own dongles when we know them; otherwise we only know the brand's.
+function dongles(brand, family) {
+  const known = family.modules;
+  const list = brand.modules.filter((m) => !known || known.includes(m.code))
+    .map((m) => m.source ? `<a href="${esc(m.source)}">${esc(m.code)}</a>` : esc(m.code)).join(', ');
+  return known ? `<p>This series uses ${list}.</p>`
+    : `<p>Dongles for this port: ${list}. Not confirmed for this series.</p>`;
+}
+
+function kind(signal) {
+  if (signal.includes('OHVAC_RX')) return 'rx';
+  if (signal.includes('OHVAC_TX')) return 'tx';
+  if (signal.includes('RS485')) return signal.includes('-A') ? 'rx' : 'tx';
+  if (signal.startsWith('GND')) return 'gnd';
+  if (/NC|Reset/.test(signal)) return 'nc';
+  return 'power';
+}
+
+// Pin order only, not the shape of the plug.
+function plug(brand) {
+  const uart = brand.uart_config;
+  const pins = brand.pinout.map((p) => {
+    const [, name, extra = ''] = p.signal.match(/^(.*?)(?: \((.*)\))?$/);
+    return `<div class="pin ${kind(p.signal)}"><i>${p.pin}</i><b>${esc(name)}</b><small>${esc(extra)}</small></div>`;
+  }).join('');
+  return `<div class="plug">${pins}</div>
+    <p>${esc(brand.connector)}. ${uart.baud_rate} baud, parity ${esc(uart.parity.toLowerCase())}, stop bits ${uart.stop_bits}.</p>
+    <p>The drawing shows pin order, not the plug's shape. Find pin 1 on your unit and check the voltages before connecting.</p>`;
+}
+
+function matches(brand, family, query) {
+  if (!query) return true;
+  const codes = family.modules || brand.modules.map((m) => m.code);
+  if (query.length > 3 && codes.some((c) => c.toUpperCase().includes(query))) return true;
+  if ([brand.name, brand.port_name, family.series, ...family.models].some((s) => s.toUpperCase().includes(query))) return true;
+  return Boolean(family.pattern) && new RegExp(family.pattern, 'i').test(query);
+}
+
+function render() {
+  const query = $('q').value.trim().toUpperCase();
+  const html = brands
+    .filter((b) => !picked || b.id === picked)
+    .map((b) => {
+      const rows = b.families.filter((f) => matches(b, f, query));
+      if (!rows.length) return '';
+      const note = b.board === 'rs485' ? '<small>RS485 board, firmware not available yet</small>'
+        : b.status === 'experimental' ? '<small>Experimental firmware, build it yourself</small>' : '';
+      return `<h2><span class="logo"><img src="logos/${esc(b.id)}.svg" alt="${esc(short(b.name))}"></span> ${note}</h2>
+        <div class="head"><span class="cols"><span>Board</span><span>Status</span></span></div>${rows.map((f) => familyRow(b, f, query)).join('')}`;
+    })
+    .join('');
+
+  $('list').innerHTML = html || `<p class="empty">No match.
+    <a href="https://github.com/linkerlabs/openhvac/issues/new?title=Compatibility+request:+${encodeURIComponent(query)}">Ask about this model</a>.</p>`;
+}
+
+function renderFilters() {
+  $('filters').innerHTML = [['', 'All'], ...brands.map((b) => [b.id, short(b.name)])]
+    .map(([id, label]) => `<button type="button" data-id="${esc(id)}" aria-pressed="${id === picked}">${esc(label)}</button>`)
+    .join('');
+}
+
+$('filters').addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  picked = button.dataset.id;
+  renderFilters();
+  render();
+});
+$('q').addEventListener('input', render);
+
+fetch('compatibility.json')
+  .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+  .then((data) => { brands = data.brands; renderFilters(); render(); })
+  .catch(() => { $('list').innerHTML = '<p class="empty">Could not load the compatibility data.</p>'; });
+</script>
+</body>
+</html>

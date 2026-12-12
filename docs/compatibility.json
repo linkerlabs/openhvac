@@ -1,0 +1,794 @@
+{
+  "$schema": "https://openhvac.io/schemas/compatibility-v1.json",
+  "generated_at": "2026-11-08T12:00:00Z",
+  "platform_version": "1.0.0",
+  "hardware_profile": "rev1_0",
+  "brands": [
+    {
+      "id": "mitsubishi",
+      "name": "Mitsubishi Electric",
+      "tier": 1,
+      "status": "supported",
+      "firmware_target": "mitsubishi",
+      "protocol": "CN105 (SwiCago / echavet)",
+      "connector": "JST PAP-05V-S (5-pin 2.0mm pitch)",
+      "port_name": "CN105",
+      "uart_config": {
+        "baud_rate": 2400,
+        "data_bits": 8,
+        "parity": "EVEN",
+        "stop_bits": 1,
+        "voltage": "5V TTL (Normal-Biased Level Shifter)"
+      },
+      "pinout": [
+        {
+          "pin": 1,
+          "signal": "12V / 5V VCC"
+        },
+        {
+          "pin": 2,
+          "signal": "GND"
+        },
+        {
+          "pin": 3,
+          "signal": "5V Out"
+        },
+        {
+          "pin": 4,
+          "signal": "OHVAC_RX (GPIO16)"
+        },
+        {
+          "pin": 5,
+          "signal": "OHVAC_TX (GPIO17)"
+        }
+      ],
+      "supported_features": [
+        "Power On/Off",
+        "Modes (Cool, Heat, Dry, Fan, Auto)",
+        "Target Temperature (0.5°C step)",
+        "Room Temperature Telemetry",
+        "Fan Speeds (Quiet, Low, Med, High, Auto)",
+        "Vertical Vane Control (5 positions + Swing)",
+        "Horizontal Vane Control (Dual Motor Split)",
+        "Outdoor Ambient Temperature",
+        "Compressor Frequency Telemetry"
+      ],
+      "driver_upstream": "https://github.com/echavet/MitsubishiCN105ESPHome",
+      "families": [
+        {
+          "series": "MSZ-AP Series (Compact Wall Mounted)",
+          "pattern": "^MSZ-AP.*",
+          "models": [
+            "MSZ-AP20VGK",
+            "MSZ-AP25VGK",
+            "MSZ-AP35VGK",
+            "MSZ-AP42VGK",
+            "MSZ-AP50VGK",
+            "MSZ-AP35VGD2",
+            "MSZ-AP60VGD",
+            "MSZ-AP71VGD"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-GL Series (Standard Wall Mounted)",
+          "pattern": "^MSZ-GL.*",
+          "models": [
+            "MSZ-GL06NA",
+            "MSZ-GL09NA",
+            "MSZ-GL12NA",
+            "MSZ-GL15NA",
+            "MSZ-GL18NA",
+            "MSZ-GL24NA"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-AY Series (Next-Gen Compact)",
+          "pattern": "^MSZ-AY.*",
+          "models": [
+            "MSZ-AY20VGK",
+            "MSZ-AY25VGK",
+            "MSZ-AY35VGK",
+            "MSZ-AY42VGK",
+            "MSZ-AY50VGK",
+            "MSZ-AY35VGKP"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-EF / Kirigamine Zen Series (Designer Wall Mounted)",
+          "pattern": "^MSZ-EF.*",
+          "models": [
+            "MSZ-EF09NA",
+            "MSZ-EF12NA",
+            "MSZ-EF15NA",
+            "MSZ-EF18NA",
+            "MSZ-EF22VE",
+            "MSZ-EF25VE",
+            "MSZ-EF35VE",
+            "MSZ-EF42VE",
+            "MSZ-EF50VE",
+            "MSZ-EF25VG",
+            "MSZ-EF35VG",
+            "MSZ-EF50VG"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-FH / Kirigamine Series (3D i-See Sensor)",
+          "pattern": "^MSZ-FH.*",
+          "models": [
+            "MSZ-FH06NA",
+            "MSZ-FH09NA",
+            "MSZ-FH12NA",
+            "MSZ-FH15NA",
+            "MSZ-FH18NA",
+            "MSZ-FH25VE",
+            "MSZ-FH35VE",
+            "MSZ-FH50VE"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-FS Series (High Efficiency Heat Pump)",
+          "pattern": "^MSZ-FS.*",
+          "models": [
+            "MSZ-FS06NA",
+            "MSZ-FS09NA",
+            "MSZ-FS12NA",
+            "MSZ-FS15NA",
+            "MSZ-FS18NA"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-GE Series (Classic Residential)",
+          "pattern": "^MSZ-GE.*",
+          "models": [
+            "MSZ-GE24NA",
+            "MSZ-GE25VA",
+            "MSZ-GE35VA",
+            "MSZ-GE50VA",
+            "MSZ-GE60VA",
+            "MSZ-GE71VA"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-HR Series (Essential Inverter)",
+          "pattern": "^MSZ-HR.*",
+          "models": [
+            "MSZ-HR25VF",
+            "MSZ-HR35VF",
+            "MSZ-HR45VF",
+            "MSZ-HR50VF"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-LN Series (Luxury Premium Style)",
+          "pattern": "^MSZ-LN.*",
+          "models": [
+            "MSZ-LN18VGW",
+            "MSZ-LN25VGW",
+            "MSZ-LN35VGW",
+            "MSZ-LN50VGW",
+            "MSZ-LN60VGW"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MSZ-SF Series (Compact Multi-Split)",
+          "pattern": "^MSZ-SF.*",
+          "models": [
+            "MSZ-SF15VA",
+            "MSZ-SF20VA",
+            "MSZ-SF25VE",
+            "MSZ-SF35VE",
+            "MSZ-SF42VE",
+            "MSZ-SF50VE"
+          ],
+          "tested": []
+        },
+        {
+          "series": "SEZ / PEAD Series (Ducted Concealed Air Handler)",
+          "pattern": "^(SEZ|PEAD).*",
+          "models": [
+            "SEZ-KD09NA",
+            "SEZ-KD12NA",
+            "SEZ-KD15NA",
+            "SEZ-KD18NA",
+            "PEAD-A24AA",
+            "PEAD-A30AA",
+            "PEAD-A36AA"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MFZ Series (Floor Mounted Console)",
+          "pattern": "^MFZ.*",
+          "models": [
+            "MFZ-KJ09NA",
+            "MFZ-KJ12NA",
+            "MFZ-KJ15NA",
+            "MFZ-KJ18NA"
+          ],
+          "tested": []
+        }
+      ],
+      "driver_integration": "echavet/MitsubishiCN105ESPHome",
+      "driver_version": "2026.11.0",
+      "firmware_version": "1.0.0",
+      "board": "uart",
+      "modules": [
+        {
+          "code": "MAC-567IF"
+        },
+        {
+          "code": "MAC-587IF",
+          "source": "https://confort.mitsubishielectric.fr/sites/default/files/imported/RAC-MAC-587IF-E-EXTRAIT-DATABOOK-V2022.pdf"
+        }
+      ]
+    },
+    {
+      "id": "daikin",
+      "name": "Daikin",
+      "tier": 1,
+      "status": "experimental",
+      "firmware_target": "daikin",
+      "protocol": "S21 / S403 Serial Protocol",
+      "connector": "JST EHR-5 (2.5mm pitch) or JST PAP-05V-S (2.0mm)",
+      "port_name": "S21 or X50A",
+      "uart_config": {
+        "baud_rate": 2400,
+        "data_bits": 8,
+        "parity": "EVEN",
+        "stop_bits": 2,
+        "voltage": "5V TTL (Normal-Biased Level Shifter)"
+      },
+      "pinout": [
+        {
+          "pin": 1,
+          "signal": "GND"
+        },
+        {
+          "pin": 2,
+          "signal": "5V Out"
+        },
+        {
+          "pin": 3,
+          "signal": "OHVAC_TX (GPIO17)"
+        },
+        {
+          "pin": 4,
+          "signal": "OHVAC_RX (GPIO16)"
+        },
+        {
+          "pin": 5,
+          "signal": "12V / NC"
+        }
+      ],
+      "supported_features": [
+        "Power On/Off",
+        "Modes (Cool, Heat, Dry, Fan, Auto)",
+        "Target Temperature (0.5°C step)",
+        "Room Temperature Sensor",
+        "Coil Temperature",
+        "Fan Speeds (5 steps + Silent + Auto)",
+        "Vertical Swing / Preset",
+        "Powerful Mode",
+        "Econo Mode",
+        "Outdoor Exchanger Demand"
+      ],
+      "driver_upstream": "https://github.com/asund/esphome-daikin-s21",
+      "families": [
+        {
+          "series": "FTXS / CTXS Series (Wall Mount Inverter)",
+          "pattern": "^(FTXS|CTXS).*",
+          "models": [
+            "CTXS07LVJU",
+            "FTXS09LVJU",
+            "FTXS12LVJU",
+            "FTXS15LVJU",
+            "FTXS18LVJU",
+            "FTXS24LVJU",
+            "FTXS25K",
+            "FTXS35K"
+          ],
+          "tested": []
+        },
+        {
+          "series": "FTXM / Perfera Series",
+          "pattern": "^FTXM.*",
+          "models": [
+            "FTXM20M",
+            "FTXM25M",
+            "FTXM35M",
+            "FTXM42M",
+            "FTXM50M",
+            "FTXM20R",
+            "FTXM25R",
+            "FTXM35R"
+          ],
+          "tested": []
+        },
+        {
+          "series": "FTXG / Emura Series (Designer Wall Unit)",
+          "pattern": "^FTXG.*",
+          "models": [
+            "FTXG25LV1BW",
+            "FTXG35LV1BW",
+            "FTXG20JS",
+            "FTXG25JS",
+            "FTXG35JS"
+          ],
+          "tested": []
+        },
+        {
+          "series": "FTXP / Comfora Series",
+          "pattern": "^FTXP.*",
+          "models": [
+            "FTXP20M",
+            "FTXP25M",
+            "FTXP35M",
+            "FTXP50M",
+            "FTXP60M",
+            "FTXP71M"
+          ],
+          "tested": []
+        },
+        {
+          "series": "FTXF / Sensira Series",
+          "pattern": "^FTXF.*",
+          "models": [
+            "FTXF20A",
+            "FTXF25A",
+            "FTXF35A",
+            "FTXF50A",
+            "FTXF60A"
+          ],
+          "tested": []
+        },
+        {
+          "series": "FDXS / FDXM Series (Slim Concealed Ducted)",
+          "pattern": "^(FDXS|FDXM).*",
+          "models": [
+            "FDXS09DVJU",
+            "FDXS12DVJU",
+            "FDXM25F",
+            "FDXM35F",
+            "FDXM50F"
+          ],
+          "tested": []
+        },
+        {
+          "series": "FVXM / FVXS Series (Floor Standing Console)",
+          "pattern": "^(FVXM|FVXS).*",
+          "models": [
+            "FVXS09NVJU",
+            "FVXS12NVJU",
+            "FVXS15NVJU",
+            "FVXS18NVJU",
+            "FVXM25F",
+            "FVXM35F",
+            "FVXM50F"
+          ],
+          "tested": []
+        }
+      ],
+      "driver_integration": "asund/esphome-daikin-s21",
+      "driver_version": "2026.8.0",
+      "firmware_version": "1.0.0",
+      "board": "uart",
+      "modules": [
+        {
+          "code": "BRP069B41",
+          "source": "https://codeberg.org/RevK/ESP32-Faikout/wiki/S21-Protocol"
+        }
+      ]
+    },
+    {
+      "id": "midea",
+      "name": "Midea Group (Carrier, MrCool, Pioneer, Senville)",
+      "tier": 1,
+      "status": "experimental",
+      "firmware_target": "midea",
+      "protocol": "Midea UART / SmartPort Protocol",
+      "connector": "USB Type-A (Dongle Port) or JST-XH 4-pin (2.5mm)",
+      "port_name": "SmartPort / CN3 / Display Header",
+      "uart_config": {
+        "baud_rate": 9600,
+        "data_bits": 8,
+        "parity": "NONE",
+        "stop_bits": 1,
+        "voltage": "5V TTL"
+      },
+      "pinout": [
+        {
+          "pin": 1,
+          "signal": "5V VCC"
+        },
+        {
+          "pin": 2,
+          "signal": "OHVAC_RX (GPIO16)"
+        },
+        {
+          "pin": 3,
+          "signal": "OHVAC_TX (GPIO17)"
+        },
+        {
+          "pin": 4,
+          "signal": "GND"
+        }
+      ],
+      "supported_features": [
+        "Power On/Off",
+        "Modes (Cool, Heat, Dry, Fan, Auto)",
+        "Target Temperature (0.5°C step)",
+        "Indoor Room Temperature",
+        "Outdoor Ambient Temperature",
+        "Fan Speeds (1-100% or Low/Med/High)",
+        "Vertical Vane Oscillation",
+        "Horizontal Vane Oscillation",
+        "Beeper Feedback Toggle",
+        "Eco Mode / Boost Mode"
+      ],
+      "driver_upstream": "https://github.com/dudanov/MideaUART",
+      "families": [
+        {
+          "series": "MrCool DIY Series (Gen 3 / Gen 4)",
+          "pattern": "^DIY-.*",
+          "models": [
+            "DIY-09-HP",
+            "DIY-12-HP",
+            "DIY-18-HP",
+            "DIY-24-HP",
+            "DIY-36-HP"
+          ],
+          "tested": []
+        },
+        {
+          "series": "MrCool Olympus / Advantage Series",
+          "pattern": "^(O-ES|ADV).*",
+          "models": [
+            "O-ES-09-HP",
+            "O-ES-12-HP",
+            "O-ES-18-HP",
+            "ADV-12-HP",
+            "ADV-18-HP"
+          ],
+          "tested": []
+        },
+        {
+          "series": "Carrier Comfort / Infinity Ductless Mini-Splits",
+          "pattern": "^(40MAQ|40MHH|40MBQ).*",
+          "models": [
+            "40MAQB09B",
+            "40MAQB12B",
+            "40MAQB18B",
+            "40MAQB24B",
+            "40MHHQ09",
+            "40MHHQ12"
+          ],
+          "tested": []
+        },
+        {
+          "series": "Pioneer WYS / Diamante Series",
+          "pattern": "^(WYS.*-(17|19|20|22)|WS\\d).*",
+          "models": [
+            "WYS009G-19",
+            "WYS012G-19",
+            "WYS018G-19",
+            "WYS024G-19",
+            "WS009AMFI19HLD",
+            "WS012AMFI19HLD"
+          ],
+          "tested": []
+        },
+        {
+          "series": "Senville LETO / SENA Series",
+          "pattern": "^SEN(L|A)-.*",
+          "models": [
+            "SENL-09CD",
+            "SENL-12CD",
+            "SENL-18CD",
+            "SENL-24CD",
+            "SENA-09HF",
+            "SENA-12HF"
+          ],
+          "tested": []
+        },
+        {
+          "series": "Bosch Climate 3000i / 5000i Series",
+          "pattern": "^(Climate 3000i|Climate 5000i).*",
+          "models": [
+            "Climate 3000i-W 26 E",
+            "Climate 3000i-W 35 E",
+            "Climate 5000i-W 26 E",
+            "Climate 5000i-W 35 E"
+          ],
+          "tested": []
+        },
+        {
+          "series": "Midea Mission / Breezeless / Blanc Series",
+          "pattern": "^(MSMB|MSFA|MSMA).*",
+          "models": [
+            "MSMBBU-09HRFN1",
+            "MSMBBU-12HRFN1",
+            "MSFAAU-09HRFN8",
+            "MSFAAU-12HRFN8",
+            "MSMAAU-09HRDN1"
+          ],
+          "tested": []
+        }
+      ],
+      "driver_integration": "esphome.midea",
+      "driver_version": "native",
+      "firmware_version": "1.0.0",
+      "board": "uart",
+      "modules": [
+        {
+          "code": "SK102",
+          "source": "https://smlight.tech/feedbacks/56f367df-b632-45e3-9971-e6d8498a509e/"
+        },
+        {
+          "code": "SK103",
+          "source": "https://smlight.tech/feedbacks/56f367df-b632-45e3-9971-e6d8498a509e/"
+        },
+        {
+          "code": "SK105",
+          "source": "https://smlight.tech/feedbacks/56f367df-b632-45e3-9971-e6d8498a509e/"
+        }
+      ]
+    },
+    {
+      "id": "panasonic",
+      "name": "Panasonic",
+      "tier": 1,
+      "status": "experimental",
+      "firmware_target": "panasonic",
+      "protocol": "Panasonic CN-CNT / CN-WLAN Protocol",
+      "connector": "JST PAP-05V-S (5-pin 2.0mm pitch)",
+      "port_name": "CN-CNT or CN-WLAN",
+      "uart_config": {
+        "baud_rate": 9600,
+        "data_bits": 8,
+        "parity": "EVEN",
+        "stop_bits": 1,
+        "voltage": "5V TTL"
+      },
+      "pinout": [
+        {
+          "pin": 1,
+          "signal": "12V / 5V VCC"
+        },
+        {
+          "pin": 2,
+          "signal": "GND"
+        },
+        {
+          "pin": 3,
+          "signal": "OHVAC_RX (GPIO16)"
+        },
+        {
+          "pin": 4,
+          "signal": "OHVAC_TX (GPIO17)"
+        },
+        {
+          "pin": 5,
+          "signal": "Reset / 5V"
+        }
+      ],
+      "supported_features": [
+        "Power On/Off",
+        "Modes (Cool, Heat, Dry, Fan, Auto)",
+        "Target Temperature (0.5°C step)",
+        "Room Temperature Sensor",
+        "Outdoor Ambient Temperature",
+        "Fan Speeds (Quiet, Low, Med, High, Auto)",
+        "Vertical Air Swing Control",
+        "Horizontal Air Swing Control",
+        "Powerful / Eco Mode Toggle",
+        "Nanoe-G Air Purification Toggle"
+      ],
+      "driver_upstream": "https://github.com/DomiStyle/esphome-panasonic-ac",
+      "families": [
+        {
+          "series": "CS-TZ / Compact Inverter Series",
+          "pattern": "^CS-TZ.*",
+          "models": [
+            "CS-TZ20TKEW",
+            "CS-TZ25TKEW",
+            "CS-TZ35TKEW",
+            "CS-TZ42TKEW",
+            "CS-TZ50TKEW",
+            "CS-TZ25WKEW",
+            "CS-TZ35WKEW"
+          ],
+          "tested": []
+        },
+        {
+          "series": "CS-Z / Etherea Inverter Series",
+          "pattern": "^CS-Z.*",
+          "models": [
+            "CS-Z20TKEW",
+            "CS-Z25TKEW",
+            "CS-Z35TKEW",
+            "CS-Z42TKEW",
+            "CS-Z50TKEW",
+            "CS-Z25VKEW",
+            "CS-Z35VKEW"
+          ],
+          "tested": []
+        },
+        {
+          "series": "CS-E / Classic Inverter Series",
+          "pattern": "^CS-E.*",
+          "models": [
+            "CS-E9PKEW",
+            "CS-E12PKEW",
+            "CS-E15PKEW",
+            "CS-E18PKEW",
+            "CS-E9QKEW",
+            "CS-E12QKEW"
+          ],
+          "tested": []
+        },
+        {
+          "series": "CS-FZ / Standard Inverter Series",
+          "pattern": "^CS-FZ.*",
+          "models": [
+            "CS-FZ25UKE",
+            "CS-FZ35UKE",
+            "CS-FZ50UKE",
+            "CS-FZ60UKE"
+          ],
+          "tested": []
+        }
+      ],
+      "driver_integration": "DomiStyle/esphome-panasonic-ac",
+      "driver_version": "2.5.1",
+      "firmware_version": "1.0.0",
+      "board": "uart",
+      "modules": [
+        {
+          "code": "CZ-TACG1",
+          "source": "https://oceanairuk.com/cdn/shop/files/cz-tacg1_compatibility.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hisense",
+      "name": "Hisense (Tornado, ACOND, Kelon)",
+      "tier": 2,
+      "status": "supported",
+      "firmware_target": "hisense",
+      "protocol": "Hisense AEH-W4 UART / RS-485",
+      "connector": "JST-XH 4-pin (2.5mm pitch) or JST-PH 4-pin",
+      "port_name": "CN3 / AEH-W4 Module Port",
+      "uart_config": {
+        "baud_rate": 9600,
+        "data_bits": 8,
+        "parity": "NONE",
+        "stop_bits": 1,
+        "voltage": "RS-485"
+      },
+      "pinout": [
+        {
+          "pin": 1,
+          "signal": "12V (or 5V) VCC"
+        },
+        {
+          "pin": 2,
+          "signal": "GND"
+        },
+        {
+          "pin": 3,
+          "signal": "RS485-A"
+        },
+        {
+          "pin": 4,
+          "signal": "RS485-B"
+        }
+      ],
+      "supported_features": [
+        "Power On/Off",
+        "Modes (Cool, Heat, Dry, Fan, Auto)",
+        "Target Temperature",
+        "Indoor Room Temperature",
+        "Fan Speeds (Low, Med, High, Auto)",
+        "Vertical Air Swing Control",
+        "Horizontal Air Swing Control",
+        "Quiet Mode / Turbo Mode"
+      ],
+      "driver_upstream": "https://github.com/akrabi/hisense_ac_esphome",
+      "families": [
+        {
+          "series": "Tornado TOP-INV Series",
+          "pattern": "^(Tornado TOP-INV|TOP-INV).*",
+          "models": [
+            "TOP-INV-120A",
+            "TOP-INV-140A",
+            "TOP-INV-180A"
+          ],
+          "tested": [],
+          "modules": [
+            "AEH-W4F1"
+          ]
+        },
+        {
+          "series": "Tornado MULTI Series",
+          "pattern": "^(Tornado MULTI|MULTI-12A|AST-09).*",
+          "models": [
+            "MULTI-12A",
+            "AST-09UW4RVETV00D"
+          ],
+          "tested": [],
+          "modules": [
+            "AEH-W4G2"
+          ]
+        },
+        {
+          "series": "Hisense AST Series",
+          "pattern": "^(Hisense AST|AST-(12|18|24)).*",
+          "models": [
+            "AST-12UW4RVETG00A",
+            "AST-18UW4RVEDC00",
+            "AST-24UW4RVEDC00"
+          ],
+          "tested": [],
+          "modules": [
+            "AEH-W4E1"
+          ]
+        },
+        {
+          "series": "ACOND ASTI Series",
+          "pattern": "^(ACOND ASTI|ASTI-(09|12)).*",
+          "models": [
+            "ASTI-09UW4RVEDC00",
+            "ASTI-12UW4RVEDC00"
+          ],
+          "tested": [],
+          "modules": [
+            "AEH-W4B1"
+          ]
+        },
+        {
+          "series": "Hisense CITY DC Inverter Series",
+          "pattern": "^(Hisense CITY|AS-(13|18)).*",
+          "models": [
+            "AS-13UW4RXVET00A",
+            "AS-18UW4RBAET00"
+          ],
+          "tested": []
+        }
+      ],
+      "driver_integration": "akrabi/hisense_ac_esphome",
+      "driver_version": "v2.1.1",
+      "firmware_version": "1.0.0",
+      "board": "rs485",
+      "modules": [
+        {
+          "code": "AEH-W4A1"
+        },
+        {
+          "code": "AEH-W4B1"
+        },
+        {
+          "code": "AEH-W4E1"
+        },
+        {
+          "code": "AEH-W4F1"
+        },
+        {
+          "code": "AEH-W4G2"
+        }
+      ]
+    }
+  ],
+  "hardware_rev": "Rev 1.0",
+  "board_rev_major": 1,
+  "board_rev_minor": 0,
+  "board_sku": "OH-ESP32-R10"
+}

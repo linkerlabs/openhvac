@@ -1,0 +1,51 @@
+# KiCad: local history, backups, locks, caches
+.history/
+*-backups/
+_restore_backup_*/
+*.bak
+*-bak
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_prl
+*.lck
+~*
+_autosave-*
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+*.net
+
+# Fabrication outputs: the repository hosts the KiCad projects, not their exports
+production/
+jlcpcb/
+gerbers/
+*.gbr
+*.gbrjob
+*.drl
+*.gm[0-9]*
+*.gtl
+*.gbl
+*.gts
+*.gbs
+*.gto
+*.gbo
+*.gtp
+*.gbp
+*.ipc
+*.zip
+
+# Whole-board 3D exports (about 20 MB each, regenerated from the PCB).
+# Case STEP files and library 3D models are tracked.
+/hardware/**/OpenHVAC*.step
+
+# Git bundles and local tooling
+*.bundle
+__pycache__/
+*.pyc
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
