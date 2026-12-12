@@ -34,6 +34,17 @@ Check your unit first: [compatibility checker](https://linkerlabs.github.io/open
 | [ha-linkerlabs](https://github.com/LinkerLabs/ha-linkerlabs) | Home Assistant integration: setup, health, firmware updates |
 | [openhvac-firmware](https://github.com/LinkerLabs/openhvac-firmware) | ESP32 firmware: build, flash, contribute |
 
+## Special thanks
+
+- [echavet and the MitsubishiCN105ESPHome contributors](https://github.com/MitsubishiCN105ESPHome/MitsubishiCN105ESPHome): Mitsubishi driver and wiring
+- [SwiCago](https://github.com/SwiCago/HeatPump): the CN105 protocol work and schematic
+- [asund](https://github.com/asund/esphome-daikin-s21): Daikin S21 driver
+- [RevK](https://github.com/revk/ESP32-Faikout): Daikin S21 protocol notes
+- [dudanov](https://github.com/dudanov/MideaUART): Midea driver
+- [reneklootwijk](https://github.com/reneklootwijk/mideahvac-dongle): Midea dongle design
+- [DomiStyle](https://github.com/DomiStyle/esphome-panasonic-ac): Panasonic driver and photos
+- [akrabi](https://github.com/akrabi/hisense_ac_esphome): Hisense driver and photos
+
 ## License
 
 Hardware (`hardware/`): [CERN-OHL-S v2](hardware/LICENSE). Everything else: [MIT](LICENSE).

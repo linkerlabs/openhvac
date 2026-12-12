@@ -229,6 +229,16 @@
           "code": "MAC-587IF",
           "source": "https://confort.mitsubishielectric.fr/sites/default/files/imported/RAC-MAC-587IF-E-EXTRAIT-DATABOOK-V2022.pdf"
         }
+      ],
+      "photos": [
+        {
+          "label": "CN105 pinout schematic, by SwiCago",
+          "url": "https://github.com/SwiCago/HeatPump/blob/master/CN105_ESP8266.png"
+        },
+        {
+          "label": "Level shifter wiring, by MitsubishiCN105ESPHome",
+          "url": "https://github.com/MitsubishiCN105ESPHome/MitsubishiCN105ESPHome/blob/HEAD/docs/cn105-esp32-level-shifter.jpg"
+        }
       ]
     },
     {
@@ -386,7 +396,8 @@
           "code": "BRP069B41",
           "source": "https://codeberg.org/RevK/ESP32-Faikout/wiki/S21-Protocol"
         }
-      ]
+      ],
+      "photos": []
     },
     {
       "id": "midea",
@@ -540,6 +551,12 @@
           "code": "SK105",
           "source": "https://smlight.tech/feedbacks/56f367df-b632-45e3-9971-e6d8498a509e/"
         }
+      ],
+      "photos": [
+        {
+          "label": "A community dongle build (not the unit port), by reneklootwijk",
+          "url": "https://github.com/reneklootwijk/mideahvac-dongle"
+        }
       ]
     },
     {
@@ -656,7 +673,18 @@
           "code": "CZ-TACG1",
           "source": "https://oceanairuk.com/cdn/shop/files/cz-tacg1_compatibility.pdf"
         }
-      ]
+      ],
+      "photos": [
+        {
+          "label": "CN-CNT installation with photos, by DomiStyle",
+          "url": "https://github.com/DomiStyle/esphome-panasonic-ac/blob/HEAD/README.CZTACG1.md"
+        },
+        {
+          "label": "CN-WLAN installation with photos, by DomiStyle",
+          "url": "https://github.com/DomiStyle/esphome-panasonic-ac/blob/HEAD/README.DNSKP11.md"
+        }
+      ],
+      "wiring_note": "Unconfirmed pin order: the photos linked below show a different wire order. Follow the photos and measure before connecting."
     },
     {
       "id": "hisense",
@@ -783,6 +811,12 @@
         },
         {
           "code": "AEH-W4G2"
+        }
+      ],
+      "photos": [
+        {
+          "label": "Opening the unit and finding the module, by akrabi",
+          "url": "https://github.com/akrabi/hisense_ac_esphome/tree/HEAD/doc/hardware/img"
         }
       ]
     }

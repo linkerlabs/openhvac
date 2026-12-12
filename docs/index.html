@@ -29,6 +29,13 @@
   .intro { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 20px 32px; margin-top: 36px; }
   .intro p { flex: 1 1 300px; margin: 0; font-size: 17px; }
   .intro img { flex: 0 1 280px; width: 280px; max-width: 100%; height: auto; border-radius: 10px; }
+  .tabs { display: flex; gap: 24px; margin-top: 36px; border-bottom: 1px solid var(--line); }
+  .tabs a { padding: 8px 0; margin-bottom: -1px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  .warn { border-left: 3px solid var(--maybe); padding-left: 10px; }
+  .links { margin: 0; padding-left: 18px; }
+  .thanks { margin-top: 40px; font-size: 14px; }
   h1 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: 40px 0 6px; }
   .lead { color: var(--muted); margin: 0 0 22px; }
   input { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; color: var(--ink); background: transparent;
@@ -43,11 +50,11 @@
   .where ul { margin: 6px 0 8px; padding-left: 18px; }
   .where li { margin-bottom: 3px; }
   .cols { display: flex; flex: none; gap: 12px; }
-  .cols > span { width: 72px; }
+  .cols > span { width: 92px; }
   .head { display: flex; justify-content: flex-end; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
           color: var(--muted); padding-bottom: 6px; }
   .board { font: 12px ui-monospace, Consolas, monospace; }
-  .legend { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
   h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: 17px; margin: 40px 0 4px; }
   h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
   h2 { align-items: center; }
@@ -61,9 +68,18 @@
   summary:hover .name { color: var(--accent); }
   .models { display: block; font: 12px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); }
   mark { background: none; color: var(--accent); font-weight: 700; }
-  .status { font-size: 13px; color: var(--muted); }
-  .status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--maybe); }
+  .status, .board { display: inline-flex; align-items: center; gap: 7px; padding: 1px 10px; border: 1px solid var(--line);
+                    border-radius: 99px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .board { font-family: ui-monospace, Consolas, monospace; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--maybe); }
   .status.verified::before { background: var(--ok); }
+  [data-tip] { position: relative; cursor: help; }
+  [data-tip]::after { content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 1; width: max-content;
+                      max-width: 230px; padding: 7px 10px; border-radius: 6px; background: var(--ink); color: var(--bg);
+                      font: 12px/1.45 system-ui, sans-serif; white-space: normal; text-align: left; pointer-events: none;
+                      opacity: 0; visibility: hidden; transition: opacity .12s; }
+  [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+  .legend [data-tip]::after { right: auto; left: 0; }
   .more { background: var(--soft); border-radius: 8px; padding: 4px 16px 14px; margin-bottom: 12px; font-size: 13px; }
   .more h3 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
   .more p { margin: 0 0 8px; }
@@ -109,6 +125,12 @@
          Home Assistant. Everything stays on your own network.</p>
       <img src="images/board.png" alt="OpenHVAC UART board, Rev 1.0" width="920" height="462">
     </section>
+    <nav class="tabs" aria-label="Views">
+      <a href="#compatibility">Compatibility</a>
+      <a href="#wiring">Wiring</a>
+    </nav>
+
+    <section id="compatibility">
     <h1>Will it work with my air conditioner?</h1>
     <p class="lead">Search the model on your indoor unit, or the code on its Wi-Fi dongle.</p>
     <div class="where">
@@ -124,13 +146,36 @@
     </div>
     <input id="q" type="search" placeholder="e.g. MSZ-AP25VGK or SK103" aria-label="Model or dongle code" autocomplete="off">
     <div id="filters" class="filters"></div>
-    <p class="legend"><b>Verified</b>: tested on a real unit. <b>Expected</b>: should work, not tested yet.</p>
+    <p class="legend"></p>
     <div id="list"><p class="empty">Loading…</p></div>
+    </section>
+
+    <section id="wiring" hidden>
+      <h1>Wiring by brand</h1>
+      <p class="lead">Pin names are from the adapter's side: connect the unit's pin to that signal.</p>
+      <div id="pinouts"></div>
+      <div class="thanks">
+        <h2>Special thanks</h2>
+        <p>To the people whose open work OpenHVAC stands on. The photos and schematics linked above are theirs.</p>
+        <ul class="links">
+        <li><a href="https://github.com/MitsubishiCN105ESPHome/MitsubishiCN105ESPHome">echavet and the MitsubishiCN105ESPHome contributors</a>, for the Mitsubishi driver and wiring.</li>
+        <li><a href="https://github.com/SwiCago/HeatPump">SwiCago</a>, for the CN105 protocol work and schematic.</li>
+        <li><a href="https://github.com/asund/esphome-daikin-s21">asund</a>, for the Daikin S21 driver.</li>
+        <li><a href="https://github.com/revk/ESP32-Faikout">RevK</a>, for the Daikin S21 protocol notes.</li>
+        <li><a href="https://github.com/dudanov/MideaUART">dudanov</a>, for the Midea driver.</li>
+        <li><a href="https://github.com/reneklootwijk/mideahvac-dongle">reneklootwijk</a>, for the Midea dongle design.</li>
+        <li><a href="https://github.com/DomiStyle/esphome-panasonic-ac">DomiStyle</a>, for the Panasonic driver and photos.</li>
+        <li><a href="https://github.com/akrabi/hisense_ac_esphome">akrabi</a>, for the Hisense driver and photos.</li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 
   <footer>
     <a href="https://github.com/linkerlabs/openhvac/blob/main/docs/compatibility.md">All brands and protocols</a> ·
     <a href="https://github.com/linkerlabs/openhvac/issues/new?title=Compatibility+report">Report your unit</a> ·
+    <a href="https://github.com/linkerlabs/openhvac/blob/main/docs/adding-models.md">Add a model</a> ·
     By LinkerLabs. Hardware CERN-OHL-S, software MIT.<br>
     Brand names and logos are trademarks of their owners. OpenHVAC is not affiliated with or endorsed by them.
   </footer>
@@ -140,6 +185,13 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const short = (name) => name.split(' (')[0];
+const TIPS = {
+  Verified: 'Tested on a real unit.',
+  Expected: 'Same port and protocol, so it should work. Not tested yet.',
+  UART: 'Serial port at TTL level, such as CN105 or S21. Uses the UART board.',
+  RS485: 'Two-wire A/B bus. Needs the RS485 board.',
+};
+const pill = (kind, label) => `<span class="${kind}" tabindex="0" data-tip="${TIPS[label]}">${label}</span>`;
 let brands = [];
 let picked = '';
 
@@ -156,8 +208,8 @@ function familyRow(brand, family, query) {
     <summary>
       <span><span class="name">${esc(family.series)}</span>
         <span class="models">${preview.map(mark).join(', ')}${rest > 0 ? ` +${rest}` : ''}</span></span>
-      <span class="cols"><span class="board">${brand.board === 'rs485' ? 'RS485' : 'UART'}</span>
-      <span class="status ${verified ? 'verified' : ''}">${verified ? 'Verified' : 'Expected'}</span></span>
+      <span class="cols"><span>${pill('board', brand.board === 'rs485' ? 'RS485' : 'UART')}</span>
+      <span>${pill(verified ? 'status verified' : 'status', verified ? 'Verified' : 'Expected')}</span></span>
     </summary>
     <div class="more">
       <h3>What you need</h3>
@@ -174,6 +226,20 @@ function familyRow(brand, family, query) {
       <p>Driver: <a href="${esc(brand.driver_upstream)}">${esc(brand.driver_upstream.replace('https://github.com/', ''))}</a></p>
     </div>
   </details>`;
+}
+
+// The connector card of each brand.
+function renderPinouts() {
+  $('pinouts').innerHTML = brands.map((b) => `<h2><span class="logo"><img src="logos/${esc(b.id)}.svg" alt="${esc(short(b.name))}"></span>
+      <small>Port ${esc(b.port_name)}</small>${pill('board', b.board === 'rs485' ? 'RS485' : 'UART')}</h2>
+    <div class="more">${plug(b)}</div>`).join('');
+}
+
+function showView() {
+  const wanted = location.hash.slice(1);
+  const view = wanted === 'wiring' ? wanted : 'compatibility';
+  for (const id of ['compatibility', 'wiring']) $(id).hidden = id !== view;
+  document.querySelectorAll('.tabs a').forEach((a) => a.toggleAttribute('aria-current', a.hash === `#${view}`));
 }
 
 const FIRMWARE = 'https://github.com/linkerlabs/openhvac-firmware';
@@ -217,9 +283,12 @@ function plug(brand) {
     const [, name, extra = ''] = p.signal.match(/^(.*?)(?: \((.*)\))?$/);
     return `<div class="pin ${kind(p.signal)}"><i>${p.pin}</i><b>${esc(name)}</b><small>${esc(extra)}</small></div>`;
   }).join('');
-  return `<div class="plug">${pins}</div>
+  const note = brand.wiring_note ? `<p class="warn">${esc(brand.wiring_note)}</p>` : '';
+  const photos = (brand.photos || []).map((p) => `<li><a href="${esc(p.url)}">${esc(p.label)}</a></li>`).join('');
+  return `${note}<div class="plug">${pins}</div>
     <p>${esc(brand.connector)}. ${uart.baud_rate} baud, parity ${esc(uart.parity.toLowerCase())}, stop bits ${uart.stop_bits}.</p>
-    <p>The drawing shows pin order, not the plug's shape. Find pin 1 on your unit and check the voltages before connecting.</p>`;
+    <p>The drawing shows pin order, not the plug's shape. Find pin 1 on your unit and check the voltages before connecting.</p>
+    ${photos ? `<p><b>Real photos and schematics</b></p><ul class="links">${photos}</ul>` : '<p>No real photos yet. Send us one!</p>'}`;
 }
 
 function matches(brand, family, query) {
@@ -262,10 +331,14 @@ $('filters').addEventListener('click', (e) => {
   render();
 });
 $('q').addEventListener('input', render);
+addEventListener('hashchange', showView);
+showView();
+document.querySelector('.legend').innerHTML = pill('status verified', 'Verified') + pill('status', 'Expected')
+  + pill('board', 'UART') + pill('board', 'RS485');
 
 fetch('compatibility.json')
   .then((r) => r.ok ? r.json() : Promise.reject(r.status))
-  .then((data) => { brands = data.brands; renderFilters(); render(); })
+  .then((data) => { brands = data.brands; renderFilters(); render(); renderPinouts(); })
   .catch(() => { $('list').innerHTML = '<p class="empty">Could not load the compatibility data.</p>'; });
 </script>
 </body>
