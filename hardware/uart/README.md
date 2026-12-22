@@ -29,7 +29,8 @@ A 5-pin JST PA connector (2.0 mm), the same on both revisions. The order is that
 - `RX` is `GPIO16`, `TX` is `GPIO17`, LED `GPIO2`, 3.3 V rail sense `GPIO33`.
 - Level shifting is discrete and does not invert, with separate circuits for each direction: `TX` is two 2N7002 stages with a
   3.3 V pull-up, `RX` is a series resistor and a BAV99 clamp. It is not a bidirectional shifter.
-- **Fit 100k for R17.** The firmware expects a 100k/100k rail-sense divider; the schematic still shows 150k.
+- **Fit 100k for R17.** The firmware expects a 100k/100k rail-sense divider; the schematic is right, the PCB file (`OpenHVAC.kicad_pcb`) still
+  labels it 150k. Check a parts list made from the PCB.
 
 ## Rev 1.1
 
