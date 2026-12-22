@@ -7,6 +7,23 @@
 
 **Building your own? Copy Rev 1.0, not 1.1.**
 
+## Connector
+
+A 5-pin JST PA connector (2.0 mm), the same on both revisions. The order is that of Mitsubishi's CN105:
+
+| Pin | Signal |
+| :--- | :--- |
+| 1 | `VIN`, power from the unit |
+| 2 | `GND` |
+| 3 | not connected |
+| 4 | adapter `RX`, from the unit's TX |
+| 5 | adapter `TX`, to the unit's RX |
+
+> [!WARNING]
+> **Only CN105 takes a straight cable.** Daikin, Midea and Panasonic ports use another order, so the cable must connect signal to
+> signal, not pin 1 to pin 1. On a Daikin S21 port a straight cable swaps power and ground. Take the unit's order from the
+> [wiring page](https://linkerlabs.github.io/openhvac/#wiring) and measure the voltages before connecting.
+
 ## Rev 1.0
 
 - `RX` is `GPIO16`, `TX` is `GPIO17`, LED `GPIO2`, 3.3 V rail sense `GPIO33`.

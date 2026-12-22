@@ -5,7 +5,30 @@ Home Assistant. Local only, no cloud.
 
 ![OpenHVAC UART board, Rev 1.0](hardware/uart/rev1.0/OpenHVAC.png)
 
-## Which board do I need?
+**Status:** early. The UART board is for units with a UART port; no model is recorded as tested yet. The RS485 board is planned.
+
+## 1. Check your air conditioner
+
+Search your model in the [compatibility checker](https://linkerlabs.github.io/openhvac/). It tells you which port the unit has
+and how far the firmware is. The same information in one table: [ports at a glance](docs/compatibility.md#ports-at-a-glance).
+
+## 2. Get an adapter
+
+| | Prefab | DIY |
+| :--- | :--- | :--- |
+| What it is | An assembled LinkerLabs adapter, firmware installed | You build it and put the firmware on it |
+| How | Shop link coming soon | [DIY guide](https://github.com/LinkerLabs/openhvac-firmware/blob/main/docs/guides/diy-guide.md): an ESP32 dev board with a level shifter, or our [Rev 1.0 board](hardware/uart/README.md#rev-10) |
+| First flash | Done | Dev board: USB. Our board: [by cable](docs/flashing.md#by-cable), it has no USB port |
+
+## 3. Connect it
+
+**Switch the air conditioner off at the breaker before you open it or plug anything in.** Then follow the
+[quick start](https://github.com/LinkerLabs/ha-linkerlabs/blob/main/docs/quick_start.md): install LinkerLabs Companion in Home
+Assistant, plug the adapter in, join it to your Wi-Fi and add it. Later updates go over the air.
+
+The board's connector is wired for CN105. Any other port needs [a cable that moves the wires](hardware/uart/README.md#connector).
+
+## Boards
 
 | Board | Revision | Status | Firmware support |
 | :--- | :--- | :--- | :--- |
@@ -13,28 +36,7 @@ Home Assistant. Local only, no cloud.
 | [UART](hardware/uart/) | 1.1 | Designed, not built | Not yet |
 | [RS485](hardware/rs485/) | 1.1 | Planned: designed, not built | Not yet |
 
-Which port goes with which board: [ports at a glance](docs/compatibility.md#ports-at-a-glance).
-Then check your model: [compatibility checker](https://linkerlabs.github.io/openhvac/).
-
-## Get one
-
-- **Prefab:** an assembled LinkerLabs adapter with the firmware already installed. Shop link coming soon.
-- **DIY:** either
-  - build the board by following the [Rev 1.0 schematic](hardware/uart/rev1.0/OpenHVAC.pdf) closely (and read the
-    [notes](hardware/uart/README.md#rev-10)), or
-  - use an ESP32 dev board with a proven non-inverting level shifter, such as a BSS138 module.
-
-  The [DIY guide](https://github.com/LinkerLabs/openhvac-firmware/blob/main/docs/guides/diy-guide.md) covers building the
-  firmware and wiring the dev board. Your own PCB is [flashed by cable](docs/flashing.md#by-cable) the first time.
-  Printable case files are coming soon.
-
-More: [flashing](docs/flashing.md) and [how we test](docs/testing.md).
-
-## Set it up
-
-1. Install [LinkerLabs Companion](https://github.com/LinkerLabs/ha-linkerlabs) in Home Assistant.
-2. Follow its [quick start](https://github.com/LinkerLabs/ha-linkerlabs/blob/main/docs/quick_start.md): plug in the adapter,
-   join it to your Wi-Fi and add it.
+Printable case files are coming soon. More: [all guides](docs/README.md), [how we test](docs/testing.md).
 
 ## Repositories
 
@@ -54,6 +56,7 @@ More: [flashing](docs/flashing.md) and [how we test](docs/testing.md).
 - [reneklootwijk](https://github.com/reneklootwijk/mideahvac-dongle): Midea dongle design
 - [DomiStyle](https://github.com/DomiStyle/esphome-panasonic-ac): Panasonic driver and photos
 - [akrabi](https://github.com/akrabi/hisense_ac_esphome): Hisense driver and photos
+- [Druidblack](https://github.com/Druidblack/AC-Hisense): the Hisense driver in the test image
 
 ## License
 

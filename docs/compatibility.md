@@ -14,6 +14,7 @@ Which port your unit has, which board it needs and how far the firmware is.
 
 CN105, S21, CN-CNT and SmartPort are names of connectors or ports, not protocols or voltage levels. Electrically there are
 only two kinds, **UART** or **RS485**. Never wire a UART board to an RS485 port.
+The UART board's connector is in CN105 order; every other port needs [a cable that moves the wires](../hardware/uart/README.md#connector).
 
 The rest of this page is detail, including brands that are only **candidates**: OpenHVAC has no firmware driver for them,
 and their details are collected from community projects, not verified by us.
