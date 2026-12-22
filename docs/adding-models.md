@@ -62,7 +62,7 @@ board revision, firmware version and what worked. Leave serial numbers out.
 A new brand needs a firmware driver first: follow
 [adding a brand](https://github.com/LinkerLabs/openhvac-firmware/blob/main/docs/guides/adding-brands.md). Then add it to
 `compatibility.json` with `board`, port, pinout and `modules`, put its logo in `logos/<id>.svg`, and update the
-[matrix](compatibility.md).
+[ports table](compatibility.md).
 
 ## Still open
 

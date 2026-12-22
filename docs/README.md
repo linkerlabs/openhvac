@@ -13,7 +13,7 @@ When you need them:
 - [Troubleshooting](https://github.com/LinkerLabs/openhvac-firmware/blob/main/docs/guides/troubleshooting.md)
 - [How we test](testing.md)
 - [Adding and testing models](adding-models.md)
-- [Full compatibility matrix](compatibility.md). `index.html` and `compatibility.json` are the online checker.
+- [Ports, dongles and brands not supported yet](compatibility.md). `index.html` and `compatibility.json` are the online checker.
 
 ## Preview the site
 
