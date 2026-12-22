@@ -3,22 +3,32 @@
 A small ESP32 board that plugs into the service port of a mini-split air conditioner or heat pump and connects it to
 Home Assistant. Local only, no cloud.
 
-![OpenHVAC UART board, Rev 1.1](hardware/uart/rev1.1/OpenHVAC_UART.png)
+![OpenHVAC UART board, Rev 1.0](hardware/uart/rev1.0/OpenHVAC.png)
 
 ## Which board do I need?
 
-| Board | For units that talk | Revisions | Firmware support |
+| Board | Revision | Status | Firmware support |
 | :--- | :--- | :--- | :--- |
-| [UART](hardware/uart/) | TTL serial (CN105, S21, CN-CNT, SmartPort) | 1.0 | Available, pre-release |
-| [UART](hardware/uart/) | TTL serial | 1.1 | Not yet |
-| [RS485](hardware/rs485/) | RS-485 | 1.1 | Not yet |
+| [UART](hardware/uart/) | 1.0 | Built | Yes: Mitsubishi first, others experimental; no UART release published yet |
+| [UART](hardware/uart/) | 1.1 | Designed, not built | Not yet |
+| [RS485](hardware/rs485/) | 1.1 | Planned: designed, not built | Not yet |
 
-Check your unit first: [compatibility checker](https://linkerlabs.github.io/openhvac/) or the [full matrix](docs/compatibility.md).
+Which port goes with which board: [ports at a glance](docs/compatibility.md#ports-at-a-glance).
+Then check your model: [compatibility checker](https://linkerlabs.github.io/openhvac/).
 
 ## Get one
 
-- **Buy an assembled adapter:** shop link coming soon.
-- **Build it yourself:** the KiCad projects are in [`hardware/`](hardware/). Printable case files are coming soon.
+- **Prefab:** an assembled LinkerLabs adapter with the firmware already installed. Shop link coming soon.
+- **DIY:** either
+  - build the board by following the [Rev 1.0 schematic](hardware/uart/rev1.0/OpenHVAC.pdf) closely (and read the
+    [notes](hardware/uart/README.md#rev-10)), or
+  - use an ESP32 dev board with a proven non-inverting level shifter, such as a BSS138 module.
+
+  The [DIY guide](https://github.com/LinkerLabs/openhvac-firmware/blob/main/docs/guides/diy-guide.md) covers building the
+  firmware and wiring the dev board. Your own PCB is [flashed by cable](docs/flashing.md#by-cable) the first time.
+  Printable case files are coming soon.
+
+More: [flashing](docs/flashing.md) and [how we test](docs/testing.md).
 
 ## Set it up
 

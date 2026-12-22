@@ -36,7 +36,8 @@ python tools/serve.py
 Switch the unit off at the breaker before you open it or plug anything in.
 
 1. Check the port name and the pin voltages against the unit's own documentation.
-2. Flash the firmware for the brand ([flashing guide](https://github.com/LinkerLabs/openhvac-firmware/blob/main/docs/guides/flashing.md)).
+2. Build the firmware for the brand ([DIY guide](https://github.com/LinkerLabs/openhvac-firmware/blob/main/docs/guides/diy-guide.md))
+   and put it on the board ([flashing](flashing.md)).
 3. Connect the adapter, restore power and add it in Home Assistant.
 4. Check each of these, both from Home Assistant and against the remote control:
    - power on and off
@@ -69,6 +70,7 @@ A new brand needs a firmware driver first: follow
 - [ ] Pinouts are not checked against real connectors.
 - [ ] Only Hisense series are linked to a specific dongle.
 - [ ] MAC-567IF and the AEH-W4 codes have no source link.
-- [ ] No firmware for the RS485 board, which Hisense AEH-W4 units need.
+- [ ] The RS485 board, which Hisense AEH-W4 units need, is planned: designed, not built, no firmware support.
+- [ ] No release is published for the UART brands.
 - [ ] No firmware for Rev 1.1 boards.
 - [ ] Haier, Gree and the other brands in the matrix have no firmware driver.

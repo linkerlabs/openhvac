@@ -189,7 +189,8 @@ const TIPS = {
   Verified: 'Tested on a real unit.',
   Expected: 'Same port and protocol, so it should work. Not tested yet.',
   UART: 'Serial port at TTL level, such as CN105 or S21. Uses the UART board.',
-  RS485: 'Two-wire A/B bus. Needs the RS485 board.',
+  RS485: 'Two-wire A/B bus. Needs the RS485 board, which is planned.',
+  Planned: 'The RS485 board is designed, not built.',
 };
 const pill = (kind, label) => `<span class="${kind}" tabindex="0" data-tip="${TIPS[label]}">${label}</span>`;
 let brands = [];
@@ -209,7 +210,7 @@ function familyRow(brand, family, query) {
       <span><span class="name">${esc(family.series)}</span>
         <span class="models">${preview.map(mark).join(', ')}${rest > 0 ? ` +${rest}` : ''}</span></span>
       <span class="cols"><span>${pill('board', brand.board === 'rs485' ? 'RS485' : 'UART')}</span>
-      <span>${pill(verified ? 'status verified' : 'status', verified ? 'Verified' : 'Expected')}</span></span>
+      <span>${pill(verified ? 'status verified' : 'status', verified ? 'Verified' : brand.availability === 'planned' ? 'Planned' : 'Expected')}</span></span>
     </summary>
     <div class="more">
       <h3>What you need</h3>
@@ -231,7 +232,7 @@ function familyRow(brand, family, query) {
 // The connector card of each brand.
 function renderPinouts() {
   $('pinouts').innerHTML = brands.map((b) => `<h2><span class="logo"><img src="logos/${esc(b.id)}.svg" alt="${esc(short(b.name))}"></span>
-      <small>Port ${esc(b.port_name)}</small>${pill('board', b.board === 'rs485' ? 'RS485' : 'UART')}</h2>
+      <small>Port ${esc(b.port_name)}</small>${pill('board', b.board === 'rs485' ? 'RS485' : 'UART')}${b.availability === 'planned' ? pill('status', 'Planned') : ''}</h2>
     <div class="more">${plug(b)}</div>`).join('');
 }
 
@@ -244,18 +245,22 @@ function showView() {
 
 const FIRMWARE = 'https://github.com/linkerlabs/openhvac-firmware';
 const REPO = 'https://github.com/linkerlabs/openhvac';
+const DIY_GUIDE = `${FIRMWARE}/blob/main/docs/guides/diy-guide.md`;
 
+// availability: "release" (ready-made firmware), "source" (you build it) or "planned" (board not built).
 function need(brand) {
-  const rs485 = brand.board === 'rs485';
-  const ready = !rs485 && brand.status === 'supported';
-  const [href, label] = rs485 ? [`${REPO}/tree/main/hardware/rs485`, 'See the board']
-    : ready ? [`${FIRMWARE}/releases`, 'Get the firmware'] : [`${FIRMWARE}#build-flash--test`, 'How to build it'];
-  const firmware = rs485 ? 'Firmware for this board is not available yet.'
-    : ready ? 'Ready-made firmware (pre-release).' : 'Experimental: you build the firmware yourself.';
+  const planned = brand.availability === 'planned';
+  const [href, label] = planned ? [`${REPO}/tree/main/hardware/rs485`, 'See the design']
+    : brand.availability === 'release' ? [`${FIRMWARE}/releases`, 'Get the firmware'] : [DIY_GUIDE, 'How to build it'];
+  const firmware = planned ? 'Planned: the board is designed, not built.'
+    : brand.availability === 'release' ? 'Ready-made firmware (pre-release).'
+    : `${brand.status === 'experimental' ? 'Experimental. ' : ''}No release yet: you build the firmware yourself.`;
+  const note = brand.availability_note
+    ? `<p>${esc(brand.availability_note)} <a href="${esc(brand.availability_url)}">Test image</a></p>` : '';
   return `<div class="need">
-    <p><a href="${REPO}/tree/main/hardware/${brand.board}">OpenHVAC ${rs485 ? 'RS485 board, Rev 1.1' : 'UART board, Rev 1.0'}</a><br>${firmware}</p>
+    <p><a href="${REPO}/tree/main/hardware/${brand.board}">OpenHVAC ${brand.board === 'rs485' ? 'RS485 board, Rev 1.1' : 'UART board, Rev 1.0'}</a><br>${firmware}</p>
     <a class="button" href="${href}">${label}</a>
-  </div>`;
+  </div>${note}`;
 }
 
 // A series lists its own dongles when we know them; otherwise we only know the brand's.
@@ -306,8 +311,9 @@ function render() {
     .map((b) => {
       const rows = b.families.filter((f) => matches(b, f, query));
       if (!rows.length) return '';
-      const note = b.board === 'rs485' ? '<small>RS485 board, firmware not available yet</small>'
-        : b.status === 'experimental' ? '<small>Experimental firmware, build it yourself</small>' : '';
+      const note = b.availability === 'planned' ? '<small>Planned: RS485 board, not built yet</small>'
+        : b.status === 'experimental' ? '<small>Experimental firmware, build it yourself</small>'
+        : b.availability === 'source' ? '<small>No release yet, build it yourself</small>' : '';
       return `<h2><span class="logo"><img src="logos/${esc(b.id)}.svg" alt="${esc(short(b.name))}"></span> ${note}</h2>
         <div class="head"><span class="cols"><span>Board</span><span>Status</span></span></div>${rows.map((f) => familyRow(b, f, query)).join('')}`;
     })
@@ -334,7 +340,7 @@ $('q').addEventListener('input', render);
 addEventListener('hashchange', showView);
 showView();
 document.querySelector('.legend').innerHTML = pill('status verified', 'Verified') + pill('status', 'Expected')
-  + pill('board', 'UART') + pill('board', 'RS485');
+  + pill('status', 'Planned') + pill('board', 'UART') + pill('board', 'RS485');
 
 fetch('compatibility.json')
   .then((r) => r.ok ? r.json() : Promise.reject(r.status))
