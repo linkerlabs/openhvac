@@ -26,7 +26,14 @@ The programming pads are on the back of the board. They carry UART0 (115200 baud
 
 ### Rev 1.0
 
-<!-- PHOTO P3: images/p3-board-back.jpg - UART board Rev 1.0, back - J1 pads 1 to 6 and TP1 to TP4, numbered -->
+<img src="images/p3-board-back.jpg" alt="Back of the board: pads J1 and TP1 to TP4" width="420">
+
+> 📷 **PHOTO TO ADD, P3: the back of the board**
+>
+> - **Show:** the back of the real Rev 1.0 board, sharp, straight from above, taken together with P2
+> - **Numbers we add:** `J1` pads 1 to 6, and `TP1` to `TP4`
+> - **Hide:** any label with the full MAC address or password
+> - **Replace:** **p3-board-back.jpg**
 
 One row of six pads, `J1`:
 
@@ -47,8 +54,6 @@ Test points, for measuring:
 | `TP2` | `GND` |
 | `TP3` | `HVAC_RXD`: the AC's receive line, so the adapter's TX |
 | `TP4` | `HVAC_TXD`: the AC's transmit line, so the adapter's RX |
-
-A photo of the Rev 1.0 back will be added.
 
 ### Rev 1.1 (designed, not built)
 
