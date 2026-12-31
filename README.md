@@ -5,7 +5,10 @@ Home Assistant. Local only, no cloud.
 
 ![OpenHVAC UART board, Rev 1.0](hardware/uart/rev1.0/OpenHVAC.png)
 
-**Status:** early. The UART board is for units with a UART port; no model is recorded as tested yet. The RS485 board is planned.
+<!-- PHOTO P2: docs/images/p2-board-front.jpg - UART board Rev 1.0, front - 1 connector, 2 antenna socket, 3 LED -->
+
+**Status:** early. **Mitsubishi Electric: testers wanted.** The UART board is for units with a UART port; no model is recorded as
+tested yet. Hisense uses RS485: experimental on the UART board with an external transceiver, until the planned RS485 board is built.
 
 ## 1. Check your air conditioner
 
@@ -32,7 +35,7 @@ The board's connector is wired for CN105. Any other port needs [a cable that mov
 
 | Board | Revision | Status | Firmware support |
 | :--- | :--- | :--- | :--- |
-| [UART](hardware/uart/) | 1.0 | Built | Yes: Mitsubishi first, others experimental; no UART release published yet |
+| [UART](hardware/uart/) | 1.0 | Built | Mitsubishi: Testers wanted (no release published yet). Daikin, Midea, Panasonic: Planned (experimental, build from source) |
 | [UART](hardware/uart/) | 1.1 | Designed, not built | Not yet |
 | [RS485](hardware/rs485/) | 1.1 | Planned: designed, not built | Not yet |
 

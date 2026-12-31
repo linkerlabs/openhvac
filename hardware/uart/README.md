@@ -7,6 +7,8 @@
 
 **Building your own? Copy Rev 1.0, not 1.1.**
 
+<!-- PHOTO P2: ../../docs/images/p2-board-front.jpg - UART board Rev 1.0, front - 1 connector, 2 antenna socket, 3 LED -->
+
 ## Connector
 
 A 5-pin JST PA connector (2.0 mm), the same on both revisions. The order is that of Mitsubishi's CN105:

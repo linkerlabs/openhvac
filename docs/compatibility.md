@@ -7,14 +7,14 @@ Which port your unit has, which board it needs and how far the firmware is. To l
 
 | Brand | Port | Electrical | Serial | Board | Firmware |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Mitsubishi Electric | CN105 | UART (5 V TTL) | 2400 8E1 | UART | Main brand; build from source, no release published yet |
-| Daikin | S21 / X50A | UART | 2400 8E2 | UART | Experimental, build from source |
-| Midea group | SmartPort / CN3 | UART | 9600 8N1 | UART | Experimental, build from source |
-| Panasonic | CN-CNT / CN-WLAN | UART | 9600 8E1 | UART | Experimental, build from source; pin order unconfirmed |
-| Hisense | CN3 / AEH-W4 module port | RS485 | 9600 8N1 | RS485 (planned) | Planned with the RS485 board; an [early test image](https://github.com/LinkerLabs/openhvac-firmware/releases/tag/hisense/v0.1.0-rc.2) (pre-release) exists for DIY with an external auto-direction RS485 transceiver |
+| Mitsubishi Electric | CN105 | UART (5 V TTL) | 2400 8E1 | UART | Testers wanted. Main brand; no release published yet (build from source), not yet run on a real unit |
+| Daikin | S21 / X50A | UART | 2400 8E2 | UART | Planned (experimental, build from source) |
+| Midea group | SmartPort / CN3 | UART | 9600 8N1 | UART | Planned (experimental, build from source) |
+| Panasonic | CN-CNT / CN-WLAN | UART | 9600 8E1 | UART | Planned (experimental, build from source); pin order unconfirmed |
+| Hisense | CN3 / AEH-W4 module port | RS485 | 9600 8N1 | RS485 (planned) | Experimental: needs an external RS485 transceiver on the UART board; planned natively with the RS485 board. The [early test image](https://github.com/LinkerLabs/openhvac-firmware/releases/tag/hisense/v0.1.0-rc.2) (pre-release) wants an auto-direction transceiver |
 
 CN105, S21, CN-CNT and SmartPort are names of connectors or ports, not protocols or voltage levels. Electrically these are
-of two kinds, **UART** or **RS485**. Never wire a UART board to an RS485 port.
+of two kinds, **UART** or **RS485**.
 The UART board's connector is in CN105 order; every other port needs [a cable that moves the wires](../hardware/uart/README.md#connector).
 
 ## Wi-Fi dongles
@@ -31,8 +31,8 @@ The vendor dongle a unit accepts tells which port it has. It does not prove the 
 
 ## Not supported yet
 
-OpenHVAC has no firmware for these brands. The community projects show what could be added; we have not checked them. To help,
-see [adding models](adding-models.md).
+OpenHVAC has no firmware for these brands. The community projects show what could be added; we have not checked them. These brands
+are candidates, not promises. To help, see [adding models](adding-models.md).
 
 | Brand | Port | Community driver |
 | :--- | :--- | :--- |

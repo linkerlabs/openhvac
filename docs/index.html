@@ -168,9 +168,9 @@ const pill = (kind, label, title = '') => `<span class="${kind}"${title && ` tit
 const board = (brand) => pill('board', brand.board === 'rs485' ? 'RS485' : 'UART');
 const logo = (brand) => `<span class="logo"><img src="logos/${esc(brand.id)}.svg" alt="${esc(short(brand.name))}"></span>`;
 const also = (brand) => brand.name.match(/\((.*)\)/)?.[1];
-const state = (brand) => brand.availability === 'planned' ? 'Planned: RS485 board, not built yet'
+const state = (brand) => brand.availability === 'planned' ? 'Experimental: needs an RS485 transceiver'
   : brand.availability === 'release' ? 'Ready-made firmware (pre-release)'
-  : brand.status === 'experimental' ? 'Experimental, build it yourself' : 'No release yet, build it yourself';
+  : brand.status === 'experimental' ? 'Planned (experimental, build from source)' : 'Testers wanted';
 let brands = [];
 let picked = '';
 
@@ -218,7 +218,7 @@ function brandBlock(brand, rows, query) {
 // The connector card of each brand.
 function renderPinouts() {
   $('pinouts').innerHTML = brands.map((b) => `<h2 id="wiring-${esc(b.id)}">${logo(b)}
-      <small>Port ${esc(b.port_name)}</small>${board(b)}${b.availability === 'planned' ? pill('status', 'Planned') : ''}</h2>
+      <small>Port ${esc(b.port_name)}</small>${board(b)}${b.availability === 'planned' ? pill('status', 'Experimental') : ''}</h2>
     <div class="more">${plug(b)}</div>`).join('');
 }
 
@@ -240,9 +240,11 @@ function need(brand) {
   const planned = brand.availability === 'planned';
   const [href, label] = planned ? [`${REPO}/tree/main/hardware/rs485`, 'See the design']
     : brand.availability === 'release' ? [`${FIRMWARE}/releases`, 'Get the firmware'] : [DIY_GUIDE, 'How to build it'];
-  const firmware = planned ? 'Planned: the board is designed, not built.'
+  const untested = brand.families.every((f) => !f.tested?.length) ? ' Not yet run on a real unit.' : '';
+  const firmware = planned ? 'Experimental: needs an external RS485 transceiver on the UART board; planned natively with the RS485 board (designed, not built).'
     : brand.availability === 'release' ? 'Ready-made firmware (pre-release).'
-    : `${brand.status === 'experimental' ? 'Experimental. ' : ''}No release yet: you build the firmware yourself.`;
+    : brand.status === 'experimental' ? 'Planned (experimental, build from source). Not in a release.'
+    : `Testers wanted. No release yet: you build the firmware yourself.${untested}`;
   const note = brand.availability_note
     ? `<p>${esc(brand.availability_note)} <a href="${esc(brand.availability_url)}">Test image</a></p>` : '';
   return `<div class="need">

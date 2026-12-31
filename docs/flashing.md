@@ -26,6 +26,8 @@ The programming pads are on the back of the board. They carry UART0 (115200 baud
 
 ### Rev 1.0
 
+<!-- PHOTO P3: images/p3-board-back.jpg - UART board Rev 1.0, back - J1 pads 1 to 6 and TP1 to TP4, numbered -->
+
 One row of six pads, `J1`:
 
 | J1 pin | Pad | Connect to the adapter |
