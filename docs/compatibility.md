@@ -3,6 +3,20 @@
 Which port your unit has, which board it needs and how far the firmware is. To look up a model, use the
 [checker](https://linkerlabs.github.io/openhvac/); pin orders are on its [wiring page](https://linkerlabs.github.io/openhvac/#wiring).
 
+## Find your model
+
+Look for the sticker on the **indoor** unit, usually on its side, underneath or behind the front cover. Search the
+[checker](https://linkerlabs.github.io/openhvac/) for the model number on it, not the one on the outdoor unit.
+
+<img src="images/p16-model-sticker.jpg" alt="Model sticker on the indoor unit" width="420">
+
+> 📷 **PHOTO TO ADD, P16: the model sticker**
+>
+> - **Show:** the sticker on a real indoor unit, close and sharp
+> - **Numbers we add:** 1 model number
+> - **Hide:** the serial number
+> - **Replace:** **p16-model-sticker.jpg**
+
 ## Ports at a glance
 
 | Brand | Port | Electrical | Serial | Board | Firmware |
